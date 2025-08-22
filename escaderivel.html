@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dragão Escalderível</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #2dd489;
+      color: #ffffff;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+    height: 100vh;
+      background: url('/img/escama.png') no-repeat;
+     background-size: cover; 
+     background-position: left bottom; 
+    }
+
+    /*Header*/
+
+    header{
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        background:rgb(12, 170, 109);
+        padding: 0.99em 2em;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+    } 
+    
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        gap: 20px;
+    }
+
+    nav ul li a {
+        text-decoration: none;
+        color: rgb(230, 232, 232);
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    nav ul li a:hover{
+        color: #0000fc;
+    }
+
+    
+    section {
+      padding: 100px 20px;
+      min-height: 100vh;
+    }
+
+    #caracteristicas {
+      background: #102840;
+    }
+
+    #imagens {
+      background: #17446d;
+    }
+
+    #bestiario {
+      background: #1e5b91;
+    }
+
+    /*não esconder o conteúdo atrás do header */
+    .spacer {
+      height: 70px;
+    }
+    .water-animation {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #0288d1;
+      overflow: hidden;
+      z-index: 2;
+     animation: slideLeft 1s forwards;
+    }
+
+    @keyframes slideLeft {
+      0% { right: 0; };
+     100% { right: -100%; }
+    }
+
+    .wave {
+      position: absolute;
+      bottom: 0;
+      width: 100vw;
+      height: 100vh;
+      background: url('https://pa1.aminoapps.com/8266/a3763124a08f33acd271479200a812814d405ab6r1-538-302_hq.gif') no-repeat;
+     
+       background-size: cover; 
+     background-position: left bottom; 
+      animation: waveMove 4s linear infinite;
+      opacity: 0.9;
+      padding-left: 0;
+    }
+
+    @keyframes waveMove {
+      100% { transform: translateX(1); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .wave::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: inherit;
+      animation-delay: 1s;
+      opacity: 0.5;
+    }
+
+    .water-text {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 3em;
+      color: #fff;
+      text-shadow: 2px 2px 10px #000;
+      z-index: 3;
+    }
+
+    #dragon-info {
+      display: none;
+      padding: 40px;
+      text-align: center;
+      animation: fadeIn 2s ease-in;
+      z-index: 1;
+      position: relative;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+
+  </style>
+</head>
+<body>
+    
+  <div class="water-animation" id="water-animation">
+    <div class="wave"></div>
+  </div>
+  <div id="dragon-info">
+
+
+    <header>
+    <nav>
+        <ul>
+            <li><a href="#caracteristicas">Caraacteristicas</a></li>
+            <li><a href="#imagens">Imagens</a></li>
+            <li><a href="#bestiario">Bestiario</a></li>
+        </ul>
+    </nav>
+    </header>
+    <h2>Dragão Escalderível</h2>
+    <p><strong>Elemento:</strong> Água fervente</p>
+    <p><strong>Habilidade Especial:</strong> Jatos de vapor escaldante que derretem até metal.</p>
+    <p><strong>Personalidade:</strong> Calmo como um lago, mas furioso como uma tempestade.</p>
+    <p><strong>Habitat:</strong> Gêiseres e vulcões submarinos.</p>
+    <p><strong>Curiosidade:</strong> Seu rugido ecoa como uma cachoeira invertida!</p>
+  </div>
+
+  <script>
+    window.onload = function () {
+      const water = document.getElementById('water-animation');
+      const info = document.getElementById('dragon-info');
+
+      setTimeout(() => {
+        water.style.display = 'none';
+        info.style.display = 'block';
+     
+
+      }, 4000);
+    };
+  </script>
+</body>
+</html>
